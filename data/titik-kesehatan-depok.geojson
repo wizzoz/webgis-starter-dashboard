@@ -1,0 +1,1105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/10969374121",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8122085,
+          -6.390493
+        ]
+      },
+      "properties": {
+        "record_id": "node/10969374121",
+        "nama_sumber": "Terapi Rumah Sehat Herbal Insani",
+        "nama_tampil": "Terapi Rumah Sehat Herbal Insani",
+        "kategori_latihan": "Layanan lain tercatat",
+        "amenity_sumber": null,
+        "healthcare_sumber": "alternative",
+        "kecamatan_sumber": "Beji",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/10969374121",
+        "catatan_qc": "amenity kosong; kategori latihan memakai healthcare atau Belum terinci."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11689982474",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8290315,
+          -6.3853949
+        ]
+      },
+      "properties": {
+        "record_id": "node/11689982474",
+        "nama_sumber": "APOTIK MELAWAI MARGONDA DEPOK",
+        "nama_tampil": "APOTIK MELAWAI MARGONDA DEPOK",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": "pharmacy",
+        "kecamatan_sumber": "Beji",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/11689982474",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11773070139",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8695543,
+          -6.3822443
+        ]
+      },
+      "properties": {
+        "record_id": "node/11773070139",
+        "nama_sumber": "Apotik Alam Farma",
+        "nama_tampil": "Apotik Alam Farma",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": "pharmacy",
+        "kecamatan_sumber": "Tapos",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/11773070139",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12399564150",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7481412,
+          -6.3884182
+        ]
+      },
+      "properties": {
+        "record_id": "node/12399564150",
+        "nama_sumber": "Poliklinik Bisnis dan Pariwisata",
+        "nama_tampil": "Poliklinik Bisnis dan Pariwisata",
+        "kategori_latihan": "Belum terinci",
+        "amenity_sumber": null,
+        "healthcare_sumber": "yes",
+        "kecamatan_sumber": "Bojongsari",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/12399564150",
+        "catatan_qc": "amenity kosong; kategori latihan memakai healthcare atau Belum terinci."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1354109399",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8143365,
+          -6.3823013
+        ]
+      },
+      "properties": {
+        "record_id": "node/1354109399",
+        "nama_sumber": "Klinik Kurnia Asih",
+        "nama_tampil": "Klinik Kurnia Asih",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Beji",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/1354109399",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1354137371",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8142741,
+          -6.3945462
+        ]
+      },
+      "properties": {
+        "record_id": "node/1354137371",
+        "nama_sumber": "Klinik Bhakti Asih",
+        "nama_tampil": "Klinik Bhakti Asih",
+        "kategori_latihan": "Rumah sakit",
+        "amenity_sumber": "hospital",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/1354137371",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13725270344",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8644994,
+          -6.365382
+        ]
+      },
+      "properties": {
+        "record_id": "node/13725270344",
+        "nama_sumber": "Apotek K-24",
+        "nama_tampil": "Apotek K-24",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": "pharmacy",
+        "kecamatan_sumber": "Cimanggis",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/13725270344",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13725689727",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8140505,
+          -6.3822808
+        ]
+      },
+      "properties": {
+        "record_id": "node/13725689727",
+        "nama_sumber": "DNIWIKA",
+        "nama_tampil": "DNIWIKA",
+        "kategori_latihan": "Rumah sakit",
+        "amenity_sumber": "hospital",
+        "healthcare_sumber": "hospital",
+        "kecamatan_sumber": "Beji",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/13725689727",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14143461101",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8411715,
+          -6.392716
+        ]
+      },
+      "properties": {
+        "record_id": "node/14143461101",
+        "nama_sumber": "Apotik helios",
+        "nama_tampil": "Apotik helios",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Sukma Jaya",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/14143461101",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14247740001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.851012,
+          -6.4076863
+        ]
+      },
+      "properties": {
+        "record_id": "node/14247740001",
+        "nama_sumber": "Primaya Hospital Depok",
+        "nama_tampil": "Primaya Hospital Depok",
+        "kategori_latihan": "Rumah sakit",
+        "amenity_sumber": "hospital",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Cilodong",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/14247740001",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14247746401",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.850936,
+          -6.4053539
+        ]
+      },
+      "properties": {
+        "record_id": "node/14247746401",
+        "nama_sumber": "Klinik Depok Medika",
+        "nama_tampil": "Klinik Depok Medika",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Cilodong",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 2,
+        "id_sumber_tergabung": "node/14247746401 | node/14247747401",
+        "catatan_qc": "Rekaman dengan seluruh atribut selain id dan geometri identik digabung; seluruh id sumber dipertahankan. Belum diverifikasi lapangan."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1839294538",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.814029,
+          -6.3886131
+        ]
+      },
+      "properties": {
+        "record_id": "node/1839294538",
+        "nama_sumber": "Apotik Beji",
+        "nama_tampil": "Apotik Beji",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Beji",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/1839294538",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1846799370",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.865116,
+          -6.3668976
+        ]
+      },
+      "properties": {
+        "record_id": "node/1846799370",
+        "nama_sumber": "Mekarsari Pharmacy",
+        "nama_tampil": "Mekarsari Pharmacy",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Cimanggis",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/1846799370",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1846989440",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8345754,
+          -6.3682794
+        ]
+      },
+      "properties": {
+        "record_id": "node/1846989440",
+        "nama_sumber": "Apotek",
+        "nama_tampil": "Apotek",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": "pharmacy",
+        "kecamatan_sumber": "Beji",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/1846989440",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2584634236",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7546424,
+          -6.4194862
+        ]
+      },
+      "properties": {
+        "record_id": "node/2584634236",
+        "nama_sumber": "Klinik Dokter Wida",
+        "nama_tampil": "Klinik Dokter Wida",
+        "kategori_latihan": "Rumah sakit",
+        "amenity_sumber": "hospital",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Sawangan",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/2584634236",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3155856894",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7941814,
+          -6.3947413
+        ]
+      },
+      "properties": {
+        "record_id": "node/3155856894",
+        "nama_sumber": "Kimia Farma",
+        "nama_tampil": "Kimia Farma",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": "pharmacy",
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/3155856894",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3170183061",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8361707,
+          -6.3998835
+        ]
+      },
+      "properties": {
+        "record_id": "node/3170183061",
+        "nama_sumber": "Klinik Inawati Kemakmuran",
+        "nama_tampil": "Klinik Inawati Kemakmuran",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Sukma Jaya",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/3170183061",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3403679067",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7431714,
+          -6.4271398
+        ]
+      },
+      "properties": {
+        "record_id": "node/3403679067",
+        "nama_sumber": "Bidan",
+        "nama_tampil": "Bidan",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Sawangan",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/3403679067",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4245869772",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8616926,
+          -6.4087799
+        ]
+      },
+      "properties": {
+        "record_id": "node/4245869772",
+        "nama_sumber": "Rumah Sakit Simpangan Depok",
+        "nama_tampil": "Rumah Sakit Simpangan Depok",
+        "kategori_latihan": "Rumah sakit",
+        "amenity_sumber": "hospital",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Cilodong",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/4245869772",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4443272228",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8264991,
+          -6.4180514
+        ]
+      },
+      "properties": {
+        "record_id": "node/4443272228",
+        "nama_sumber": "Klinik Tirta Husada",
+        "nama_tampil": "Klinik Tirta Husada",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Sukma Jaya",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/4443272228",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4674115291",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8191883,
+          -6.4028695
+        ]
+      },
+      "properties": {
+        "record_id": "node/4674115291",
+        "nama_sumber": "UPT Puskesmas Pancoranmas",
+        "nama_tampil": "UPT Puskesmas Pancoranmas",
+        "kategori_latihan": "Belum terinci",
+        "amenity_sumber": null,
+        "healthcare_sumber": "yes",
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/4674115291",
+        "catatan_qc": "amenity kosong; kategori latihan memakai healthcare atau Belum terinci."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5315749029",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.818392,
+          -6.3947374
+        ]
+      },
+      "properties": {
+        "record_id": "node/5315749029",
+        "nama_sumber": "Bidan Ny Ida",
+        "nama_tampil": "Bidan Ny Ida",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/5315749029",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5315749032",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8175441,
+          -6.3986023
+        ]
+      },
+      "properties": {
+        "record_id": "node/5315749032",
+        "nama_sumber": "H. Usman Pasang Gigi",
+        "nama_tampil": "H. Usman Pasang Gigi",
+        "kategori_latihan": "Layanan gigi",
+        "amenity_sumber": "dentist",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/5315749032",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5315753325",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8182088,
+          -6.3956369
+        ]
+      },
+      "properties": {
+        "record_id": "node/5315753325",
+        "nama_sumber": "Bidan Mery Lestanty",
+        "nama_tampil": "Bidan Mery Lestanty",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": "clinic",
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/5315753325",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5315753327",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8199222,
+          -6.3948378
+        ]
+      },
+      "properties": {
+        "record_id": "node/5315753327",
+        "nama_sumber": "Ahli Gigi Behel",
+        "nama_tampil": "Ahli Gigi Behel",
+        "kategori_latihan": "Layanan gigi",
+        "amenity_sumber": "dentist",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/5315753327",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5315753332",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8204241,
+          -6.3934204
+        ]
+      },
+      "properties": {
+        "record_id": "node/5315753332",
+        "nama_sumber": "Apotek Anugrah Anan",
+        "nama_tampil": "Apotek Anugrah Anan",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/5315753332",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5367342294",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8490693,
+          -6.3726179
+        ]
+      },
+      "properties": {
+        "record_id": "node/5367342294",
+        "nama_sumber": "Irawati Dentist",
+        "nama_tampil": "Irawati Dentist",
+        "kategori_latihan": "Layanan gigi",
+        "amenity_sumber": "dentist",
+        "healthcare_sumber": "dentist",
+        "kecamatan_sumber": "Sukma Jaya",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/5367342294",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216098788",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8189774,
+          -6.4060853
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216098788",
+        "nama_sumber": "Kimia Farma 375",
+        "nama_tampil": "Kimia Farma 375",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216098788",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216098894",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.817872,
+          -6.408297
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216098894",
+        "nama_sumber": "Century",
+        "nama_tampil": "Century",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216098894",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216114585",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8190409,
+          -6.4059284
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216114585",
+        "nama_sumber": "K24",
+        "nama_tampil": "K24",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216114585",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216114586",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8176601,
+          -6.4080958
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216114586",
+        "nama_sumber": "Bhakti Jaya BPJS",
+        "nama_tampil": "Bhakti Jaya BPJS",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216114586",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216114592",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8191936,
+          -6.4050404
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216114592",
+        "nama_sumber": "Dental Clinic fdc",
+        "nama_tampil": "Dental Clinic fdc",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": "clinic",
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216114592",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216114686",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8156907,
+          -6.414381
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216114686",
+        "nama_sumber": null,
+        "nama_tampil": "Nama belum tercatat",
+        "kategori_latihan": "Praktik dokter",
+        "amenity_sumber": "doctors",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216114686",
+        "catatan_qc": "Nama kosong pada sumber; nama_tampil adalah label antarmuka, bukan nama baru."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216114697",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8188474,
+          -6.4015612
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216114697",
+        "nama_sumber": "BPJS Yani Medika",
+        "nama_tampil": "BPJS Yani Medika",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216114697",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216122891",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8192426,
+          -6.4034273
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216122891",
+        "nama_sumber": "Erha Skin Specialist",
+        "nama_tampil": "Erha Skin Specialist",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216122891",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216122893",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8188556,
+          -6.4031859
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216122893",
+        "nama_sumber": "Depok",
+        "nama_tampil": "Depok",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216122893",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216124389",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8188746,
+          -6.4034386
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216124389",
+        "nama_sumber": "Klinik Pratama THC BPJS",
+        "nama_tampil": "Klinik Pratama THC BPJS",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216124389",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216124391",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8190368,
+          -6.4001334
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216124391",
+        "nama_sumber": "Kartini",
+        "nama_tampil": "Kartini",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216124391",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216124395",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8217504,
+          -6.396077
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216124395",
+        "nama_sumber": "Klinik Syaraf",
+        "nama_tampil": "Klinik Syaraf",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216124395",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216124397",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8188626,
+          -6.4011099
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216124397",
+        "nama_sumber": "Zentrum",
+        "nama_tampil": "Zentrum",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216124397",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216124398",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8194076,
+          -6.4037921
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216124398",
+        "nama_sumber": "Spesial Luka Diabetes",
+        "nama_tampil": "Spesial Luka Diabetes",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216124398",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6216124994",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8203942,
+          -6.3988157
+        ]
+      },
+      "properties": {
+        "record_id": "node/6216124994",
+        "nama_sumber": "Skin Clinic Natasha",
+        "nama_tampil": "Skin Clinic Natasha",
+        "kategori_latihan": "Klinik",
+        "amenity_sumber": "clinic",
+        "healthcare_sumber": null,
+        "kecamatan_sumber": "Pancoran Mas",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/6216124994",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7452513532",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8342418,
+          -6.3677544
+        ]
+      },
+      "properties": {
+        "record_id": "node/7452513532",
+        "nama_sumber": "Apotek PharmaPlus",
+        "nama_tampil": "Apotek PharmaPlus",
+        "kategori_latihan": "Apotek",
+        "amenity_sumber": "pharmacy",
+        "healthcare_sumber": "pharmacy",
+        "kecamatan_sumber": "Beji",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/7452513532",
+        "catatan_qc": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9681907220",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.743119,
+          -6.3930775
+        ]
+      },
+      "properties": {
+        "record_id": "node/9681907220",
+        "nama_sumber": "RSIA Brawijaya Bojongsari",
+        "nama_tampil": "RSIA Brawijaya Bojongsari",
+        "kategori_latihan": "Rumah sakit",
+        "amenity_sumber": "hospital",
+        "healthcare_sumber": "hospital",
+        "kecamatan_sumber": "Bojongsari",
+        "kota_sumber": "Kota Depok",
+        "kode_kota_sumber": "ID3276",
+        "jumlah_rekaman_asal": 1,
+        "id_sumber_tergabung": "node/9681907220",
+        "catatan_qc": ""
+      }
+    }
+  ]
+}

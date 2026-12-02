@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- BAGIAN 1. Judul halaman. Ubah sesuai proyek kelompokmu. -->
+  <title>Titik Kesehatan Depok | Starter Dashboard Web GIS</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kepala">
+    <h1 id="judul-dashboard">Rekaman titik fasilitas kesehatan di Kota Depok</h1>
+    <p id="keterangan-dashboard">44 rekaman titik dari OpenStreetMap, salinan 9 Oktober 2026. Data latihan, bukan daftar resmi fasilitas.</p>
+  </header>
+
+  <!-- BAGIAN 2. Kontrol. Pengguna memilih kategori atau mencari nama. -->
+  <section class="kontrol" aria-label="Pencarian dan filter">
+    <label for="pilih-kategori">Kategori</label>
+    <select id="pilih-kategori"></select>
+
+    <label for="cari-nama">Cari nama</label>
+    <input id="cari-nama" type="search" placeholder="misalnya apotek">
+
+    <button id="tombol-reset" type="button">Tampilkan semua</button>
+    <p id="ringkasan-hasil" class="ringkasan" role="status" aria-live="polite"></p>
+  </section>
+
+  <main class="isi">
+    <!-- BAGIAN 3. Peta. -->
+    <section class="panel panel-peta" aria-label="Peta">
+      <div id="peta"></div>
+    </section>
+
+    <!-- BAGIAN 4. Grafik jumlah rekaman per kategori. -->
+    <section class="panel panel-grafik" aria-label="Grafik jumlah rekaman per kategori">
+      <h2>Jumlah rekaman per kategori</h2>
+      <div class="wadah-grafik"><canvas id="grafik"></canvas></div>
+    </section>
+
+    <!-- BAGIAN 5. Tabel. Klik satu baris untuk melihat titiknya di peta. -->
+    <section class="panel panel-tabel" aria-label="Tabel rekaman">
+      <h2>Daftar rekaman</h2>
+      <p id="pesan-kosong" class="pesan-kosong" hidden>Tidak ada rekaman yang cocok. Ubah pilihan atau tekan Tampilkan semua.</p>
+      <div class="wadah-tabel">
+        <table id="tabel">
+          <thead>
+            <tr><th>Nama</th><th>Kategori</th><th>Kecamatan</th><th>Kode rekaman</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <p>Data: © OpenStreetMap contributors, melalui Humanitarian OpenStreetMap Team dan HDX, lisensi ODbL. Peta dasar: © OpenStreetMap contributors.</p>
+    <p>Dibuat dengan Leaflet dan Chart.js. Starter untuk mata kuliah Web GIS, Pendidikan Geografi UNJ.</p>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

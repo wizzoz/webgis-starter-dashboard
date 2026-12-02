@@ -1,0 +1,41 @@
+/* Warna dan ukuran dasar. Ubah di sini agar seluruh halaman ikut berubah. */
+:root {
+  --warna-utama: #0b5d4f;
+  --warna-latar: #f5f7f6;
+  --warna-teks: #1c2b27;
+  --warna-garis: #d5ddd9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color: var(--warna-teks); background: var(--warna-latar); line-height: 1.5; }
+.kepala { background: var(--warna-utama); color: #fff; padding: 16px 20px; }
+.kepala h1 { margin: 0 0 4px; font-size: 1.35rem; }
+.kepala p { margin: 0; font-size: 0.95rem; }
+.kontrol { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--warna-garis); }
+.kontrol label { font-weight: 600; }
+.kontrol select, .kontrol input, .kontrol button { max-width: 100%; font: inherit; padding: 6px 10px; border: 1px solid #8a9a94; border-radius: 6px; background: #fff; }
+.kontrol button { background: var(--warna-utama); color: #fff; border-color: var(--warna-utama); cursor: pointer; }
+.kontrol select:focus, .kontrol input:focus, .kontrol button:focus { outline: 3px solid #f2b705; outline-offset: 1px; }
+.ringkasan { margin: 0; flex-basis: 100%; font-weight: 600; }
+.isi { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; padding: 12px 20px; }
+.panel { min-width: 0; background: #fff; border: 1px solid var(--warna-garis); border-radius: 8px; padding: 12px; }
+.panel h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.panel-peta { padding: 0; overflow: hidden; }
+#peta { height: 420px; }
+.wadah-grafik { position: relative; height: 360px; }
+.panel-tabel { grid-column: 1 / -1; }
+.wadah-tabel { max-height: 360px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--warna-garis); }
+th { position: sticky; top: 0; background: #eef2f0; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr:focus { background: #e3f1ed; outline: none; }
+tbody tr.terpilih { background: #cfe8e1; }
+.pesan-kosong { padding: 12px; background: #fff6d6; border: 1px solid #e3c85a; border-radius: 6px; }
+.kaki { padding: 12px 20px 24px; font-size: 0.85rem; color: #45554f; }
+.kaki p { margin: 0 0 4px; }
+/* Layar sempit: panel disusun ke bawah. */
+@media (max-width: 800px) {
+  .isi { grid-template-columns: 1fr; }
+  #peta { height: 320px; }
+  .wadah-grafik { height: 300px; }
+}
