@@ -2,6 +2,7 @@
   Starter Dashboard Web GIS
   Peta (Leaflet), tabel dan grafik (Chart.js) yang membaca satu sumber data
   dan mengikuti satu filter yang sama.
+  Data latihan: kejadian banjir tercatat per kabupaten/kota, Jawa Barat 2024 (BNPB).
 
   Cara membaca berkas ini:
   A. PENGATURAN   : bagian yang paling sering kamu ubah.
@@ -14,22 +15,26 @@
 
 /* ===== A. PENGATURAN ===== */
 const PENGATURAN = {
-  berkasData: 'data/titik-kesehatan-depok.geojson',
-  kolomPengenal: 'record_id',
-  kolomNama: 'nama_tampil',
-  kolomKategori: 'kategori_latihan',
-  kolomWilayah: 'kecamatan_sumber',
-  pusatPeta: [-6.395, 106.81],   // [lintang, bujur]
-  zoomAwal: 12,
+  berkasData: 'data/titik-banjir-jabar-2024.geojson',   // satu titik untuk tiap wilayah
+  berkasBatas: 'data/banjir-jabar-2024.geojson',        // garis batas wilayah, hanya sebagai latar
+  kolomPengenal: 'kode_kab',
+  kolomNama: 'nama',
+  kolomKategori: 'jenis_wilayah',
+  kolomNilai: 'kejadian_banjir',       // angka yang dijumlahkan dan menentukan ukuran lingkaran
+  kolomNilaiKedua: 'terdampak_banjir', // angka kedua, hanya ditampilkan
+  labelNilai: 'Kejadian banjir',
+  labelNilaiKedua: 'Jiwa terdampak',
+  satuan: 'wilayah',
+  pusatPeta: [-6.92, 107.6],   // [lintang, bujur]
+  zoomAwal: 8,
+  zoomSaatDipilih: 10,
+  radiusTerkecil: 4,    // piksel, untuk nilai 1
+  radiusTerbesar: 26,   // piksel, untuk nilai terbesar pada data
   // Warna tiap kategori. Kategori yang tidak terdaftar memakai warnaLain.
   warnaKategori: {
-    'Apotek': '#1b9e77',
-    'Klinik': '#d95f02',
-    'Rumah sakit': '#7570b3',
-    'Layanan gigi': '#e7298a',
-    'Praktik dokter': '#66a61e',
-    'Layanan lain tercatat': '#a6761d',
-    'Belum terinci': '#666666'
+    'Kabupaten': '#d95f02',
+    'Kota': '#7570b3',
+    'Badan air': '#666666'
   },
   warnaLain: '#444444'
 };
@@ -41,11 +46,12 @@ const keadaan = {
   kataCari: ''        // teks pencarian saat ini
 };
 let peta, lapisanTitik, grafik;
+let nilaiTerbesar = 1;   // diisi setelah data dimuat, dipakai untuk ukuran lingkaran
 const penandaPerId = new Map();
 
 /* ===== C. FUNGSI DATA ===== */
 
-// Mengembalikan rekaman yang cocok dengan kategori DAN kata cari.
+// Mengembalikan wilayah yang cocok dengan kategori DAN kata cari.
 function saringFitur(fitur, kategori, kataCari) {
   const kata = kataCari.trim().toLowerCase();
   return fitur.filter(function (f) {
@@ -57,18 +63,62 @@ function saringFitur(fitur, kategori, kataCari) {
   });
 }
 
-// Menghitung jumlah rekaman per kategori. Hasilnya daftar [kategori, jumlah].
-function hitungPerKategori(fitur) {
-  const hitungan = {};
+// Apakah sebuah nilai kosong? Nol BUKAN kosong.
+function kosong(nilai) {
+  return nilai === null || nilai === undefined || nilai === '';
+}
+
+// Menjumlahkan satu kolom angka. Nilai kosong dilewati, tidak dianggap nol.
+// Jika tidak ada satu pun nilai yang terisi, hasilnya null, bukan 0.
+function jumlahkan(fitur, kolom) {
+  let total = null;
+  fitur.forEach(function (f) {
+    const nilai = f.properties[kolom];
+    if (!kosong(nilai)) total = (total || 0) + Number(nilai);
+  });
+  return total;
+}
+
+// Menjumlahkan kolomNilai per kategori. Hasilnya daftar [kategori, jumlah].
+// Kategori yang semua nilainya kosong mendapat null, bukan 0.
+function jumlahPerKategori(fitur) {
+  const jumlah = {};
   fitur.forEach(function (f) {
     const k = f.properties[PENGATURAN.kolomKategori] || 'Tanpa kategori';
-    hitungan[k] = (hitungan[k] || 0) + 1;
+    const nilai = f.properties[PENGATURAN.kolomNilai];
+    if (!(k in jumlah)) jumlah[k] = null;
+    if (!kosong(nilai)) jumlah[k] = (jumlah[k] || 0) + Number(nilai);
   });
-  return Object.entries(hitungan).sort(function (a, b) { return b[1] - a[1]; });
+  return Object.entries(jumlah).sort(function (a, b) { return (b[1] || 0) - (a[1] || 0); });
 }
 
 function daftarKategori(fitur) {
-  return hitungPerKategori(fitur).map(function (pasangan) { return pasangan[0]; }).sort();
+  return jumlahPerKategori(fitur).map(function (pasangan) { return pasangan[0]; }).sort();
+}
+
+// Mengurutkan dari nilai terbesar. Nilai kosong diletakkan paling bawah.
+function urutkanMenurutNilai(fitur) {
+  return fitur.slice().sort(function (a, b) {
+    const x = a.properties[PENGATURAN.kolomNilai];
+    const y = b.properties[PENGATURAN.kolomNilai];
+    if (kosong(x) && kosong(y)) return 0;
+    if (kosong(x)) return 1;
+    if (kosong(y)) return -1;
+    return y - x;
+  });
+}
+
+// Jari-jari lingkaran. Luas lingkaran sebanding dengan nilai, jadi jari-jari memakai akar.
+function radiusUntuk(nilai) {
+  if (kosong(nilai) || Number(nilai) <= 0) return PENGATURAN.radiusTerkecil;
+  const perbandingan = Math.sqrt(Number(nilai) / nilaiTerbesar);
+  return Math.max(PENGATURAN.radiusTerkecil, PENGATURAN.radiusTerbesar * perbandingan);
+}
+
+// Angka untuk ditampilkan. Kosong ditulis apa adanya, bukan 0.
+function tulisAngka(nilai) {
+  if (kosong(nilai)) return 'tidak ada data';
+  return Number(nilai).toLocaleString('id-ID');
 }
 
 function warnaUntuk(kategori) {
@@ -92,6 +142,22 @@ function siapkanPeta() {
   lapisanTitik = L.layerGroup().addTo(peta);
 }
 
+// Garis batas wilayah sebagai latar. Tidak ikut disaring dan tidak dapat diklik.
+// Jika berkasnya tidak ada, dashboard tetap bekerja tanpa garis batas.
+function gambarBatas() {
+  if (!PENGATURAN.berkasBatas) return;
+  fetch(PENGATURAN.berkasBatas)
+    .then(function (jawaban) { return jawaban.ok ? jawaban.json() : null; })
+    .then(function (geojson) {
+      if (!geojson) return;
+      L.geoJSON(geojson, {
+        interactive: false,
+        style: { color: '#555555', weight: 1, fillOpacity: 0 }
+      }).addTo(peta).bringToBack();
+    })
+    .catch(function (galat) { console.warn('Garis batas tidak dimuat:', galat.message); });
+}
+
 function gambarPeta(fitur) {
   lapisanTitik.clearLayers();
   penandaPerId.clear();
@@ -99,25 +165,33 @@ function gambarPeta(fitur) {
     const p = f.properties;
     const bujur = f.geometry.coordinates[0];   // GeoJSON menulis bujur lebih dulu
     const lintang = f.geometry.coordinates[1];
-    const penanda = L.circleMarker([lintang, bujur], {
-      radius: 7, weight: 1, color: '#ffffff',
-      fillColor: warnaUntuk(p[PENGATURAN.kolomKategori]), fillOpacity: 0.9
-    });
+    const nilai = p[PENGATURAN.kolomNilai];
+    const warna = warnaUntuk(p[PENGATURAN.kolomKategori]);
+    // Tiga keadaan yang digambar berbeda: ada nilai, nol, dan kosong.
+    let gaya;
+    if (kosong(nilai)) {
+      gaya = { radius: PENGATURAN.radiusTerkecil, weight: 2, color: '#666666', dashArray: '2 3', fillOpacity: 0 };
+    } else if (Number(nilai) === 0) {
+      gaya = { radius: PENGATURAN.radiusTerkecil, weight: 2, color: warna, fillColor: '#ffffff', fillOpacity: 1 };
+    } else {
+      gaya = { radius: radiusUntuk(nilai), weight: 1, color: '#ffffff', fillColor: warna, fillOpacity: 0.75 };
+    }
+    const penanda = L.circleMarker([lintang, bujur], gaya);
     penanda.bindPopup(
       '<strong>' + amankan(p[PENGATURAN.kolomNama]) + '</strong><br>' +
-      'Kategori: ' + amankan(p[PENGATURAN.kolomKategori]) + '<br>' +
-      'Kecamatan: ' + amankan(p[PENGATURAN.kolomWilayah]) + '<br>' +
-      'Kode: ' + amankan(p[PENGATURAN.kolomPengenal])
+      'Jenis wilayah: ' + amankan(p[PENGATURAN.kolomKategori]) + '<br>' +
+      PENGATURAN.labelNilai + ': ' + tulisAngka(nilai) + '<br>' +
+      PENGATURAN.labelNilaiKedua + ': ' + tulisAngka(p[PENGATURAN.kolomNilaiKedua])
     );
     penanda.addTo(lapisanTitik);
-    penandaPerId.set(p[PENGATURAN.kolomPengenal], penanda);
+    penandaPerId.set(String(p[PENGATURAN.kolomPengenal]), penanda);
   });
 }
 
 function gambarTabel(fitur) {
   const badan = document.querySelector('#tabel tbody');
   badan.innerHTML = '';
-  fitur.forEach(function (f) {
+  urutkanMenurutNilai(fitur).forEach(function (f) {
     const p = f.properties;
     const baris = document.createElement('tr');
     baris.tabIndex = 0;
@@ -125,26 +199,27 @@ function gambarTabel(fitur) {
     baris.innerHTML =
       '<td>' + amankan(p[PENGATURAN.kolomNama]) + '</td>' +
       '<td>' + amankan(p[PENGATURAN.kolomKategori]) + '</td>' +
-      '<td>' + amankan(p[PENGATURAN.kolomWilayah]) + '</td>' +
-      '<td>' + amankan(p[PENGATURAN.kolomPengenal]) + '</td>';
+      '<td class="angka">' + tulisAngka(p[PENGATURAN.kolomNilai]) + '</td>' +
+      '<td class="angka">' + tulisAngka(p[PENGATURAN.kolomNilaiKedua]) + '</td>';
     badan.appendChild(baris);
   });
   document.getElementById('pesan-kosong').hidden = fitur.length > 0;
 }
 
 function gambarGrafik(fitur) {
-  const pasangan = hitungPerKategori(fitur);
+  const pasangan = jumlahPerKategori(fitur);
   const label = pasangan.map(function (x) { return x[0]; });
   const nilai = pasangan.map(function (x) { return x[1]; });
   const warna = label.map(warnaUntuk);
   if (!grafik) {
     grafik = new Chart(document.getElementById('grafik'), {
       type: 'bar',
-      data: { labels: label, datasets: [{ label: 'Jumlah rekaman', data: nilai, backgroundColor: warna }] },
+      data: { labels: label, datasets: [{ label: PENGATURAN.labelNilai, data: nilai, backgroundColor: warna }] },
       options: {
         indexAxis: 'y', maintainAspectRatio: false,
         plugins: { legend: { display: false } },
-        scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Jumlah rekaman' } } }
+        // beginAtZero: sumbu selalu mulai dari nol agar panjang batang dapat dibandingkan.
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: PENGATURAN.labelNilai } } }
       }
     });
   } else {
@@ -155,9 +230,10 @@ function gambarGrafik(fitur) {
   }
 }
 
-function tulisRingkasan(jumlahTampil, jumlahSemua) {
+function tulisRingkasan(hasil, semua) {
   document.getElementById('ringkasan-hasil').textContent =
-    'Menampilkan ' + jumlahTampil + ' dari ' + jumlahSemua + ' rekaman.';
+    'Menampilkan ' + hasil.length + ' dari ' + semua.length + ' ' + PENGATURAN.satuan + '. ' +
+    PENGATURAN.labelNilai + ' tercatat: ' + tulisAngka(jumlahkan(hasil, PENGATURAN.kolomNilai)) + '.';
 }
 
 // Satu pintu untuk memperbarui semua tampilan.
@@ -167,7 +243,7 @@ function perbaruiSemua() {
   gambarPeta(hasil);
   gambarTabel(hasil);
   gambarGrafik(hasil);
-  tulisRingkasan(hasil.length, keadaan.semuaFitur.length);
+  tulisRingkasan(hasil, keadaan.semuaFitur);
 }
 
 function isiPilihanKategori() {
@@ -208,7 +284,7 @@ function pasangPeristiwa() {
     baris.classList.add('terpilih');
     const penanda = penandaPerId.get(baris.dataset.id);
     if (penanda) {
-      peta.setView(penanda.getLatLng(), 16);
+      peta.setView(penanda.getLatLng(), PENGATURAN.zoomSaatDipilih);
       penanda.openPopup();
     }
   }
@@ -222,6 +298,7 @@ function pasangPeristiwa() {
 
 function mulai() {
   siapkanPeta();
+  gambarBatas();
   pasangPeristiwa();
   fetch(PENGATURAN.berkasData)
     .then(function (jawaban) {
@@ -230,6 +307,11 @@ function mulai() {
     })
     .then(function (geojson) {
       keadaan.semuaFitur = geojson.features;
+      // Nilai terbesar pada seluruh data. Ukuran lingkaran tidak berubah saat disaring.
+      keadaan.semuaFitur.forEach(function (f) {
+        const nilai = f.properties[PENGATURAN.kolomNilai];
+        if (!kosong(nilai) && Number(nilai) > nilaiTerbesar) nilaiTerbesar = Number(nilai);
+      });
       isiPilihanKategori();
       perbaruiSemua();
     })
@@ -245,5 +327,5 @@ if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', mulai);
 }
 if (typeof module !== 'undefined') {
-  module.exports = { saringFitur, hitungPerKategori, daftarKategori, amankan, PENGATURAN };
+  module.exports = { saringFitur, jumlahkan, jumlahPerKategori, daftarKategori, urutkanMenurutNilai, kosong, tulisAngka, amankan, PENGATURAN };
 }

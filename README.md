@@ -9,7 +9,9 @@ Dashboard sederhana berisi peta, tabel dan grafik yang membaca satu berkas GeoJS
 | `index.html` | Susunan halaman: judul, kontrol, peta, grafik, tabel |
 | `style.css` | Tampilan: warna, ukuran, tata letak |
 | `app.js` | Perilaku: memuat data, menyaring, menggambar |
-| `data/titik-kesehatan-depok.geojson` | Data latihan, 44 rekaman titik |
+| `data/titik-banjir-jabar-2024.geojson` | Data latihan utama: 28 titik, satu untuk tiap wilayah, diletakkan di dalam wilayahnya |
+| `data/banjir-jabar-2024.geojson` | 28 poligon wilayah dengan atribut yang sama. Dipakai pada P4 untuk ArcGIS Online, dan di sini sebagai garis batas latar |
+| `data/titik-kesehatan-depok.geojson` | Data kedua, 44 titik. Dipakai untuk percobaan mengganti data |
 | `vendor/` | Pustaka Leaflet 1.9.4 dan Chart.js 4, disertakan agar tidak bergantung pada CDN |
 
 ## Cara menjalankan
@@ -24,21 +26,34 @@ Peta dasar membutuhkan internet. Titik, tabel dan grafik tetap tampil tanpa inte
 
 ## Angka pembanding
 
+Angka ini sama dengan dashboard ArcGIS Online pada P7.
+
 | Keadaan | Hasil yang seharusnya |
 | --- | --- |
-| Semua kategori | 44 rekaman |
-| Kategori Klinik | 14 rekaman |
-| Kategori Apotek | 17 rekaman |
-| Cari `zzz` | 0 rekaman dan pesan tidak ada yang cocok |
-| Tampilkan semua | Kembali ke 44 rekaman |
+| Semua | 28 wilayah, 143 kejadian banjir tercatat |
+| Jenis wilayah Kabupaten | 18 wilayah, 118 kejadian |
+| Jenis wilayah Kota | 9 wilayah, 25 kejadian |
+| Jenis wilayah Badan air | 1 wilayah, tertulis tidak ada data |
+| Cari `bandung` | 3 wilayah, 20 kejadian |
+| Cari `zzz` | 0 wilayah dan pesan tidak ada yang cocok |
+| Tampilkan semua | Kembali ke 28 wilayah, 143 kejadian |
+
+Tabel diurutkan dari kejadian terbanyak. Baris pertama Kabupaten Karawang (19), baris terakhir Waduk Cirata (tidak ada data), dan di atasnya Kota Banjar (0).
+
+## Nol dan kosong
+
+Kota Banjar tercatat 0 kejadian. Waduk Cirata tidak memiliki angka sama sekali. Keduanya digambar dan ditulis berbeda: nol sebagai lingkaran kecil berisi putih dan angka 0, kosong sebagai lingkaran putus-putus dan tulisan tidak ada data. Saat menjumlahkan, nilai kosong dilewati dan tidak dianggap nol.
 
 ## Bagian yang paling sering diubah
 
-Semua ada di bagian `PENGATURAN` pada awal `app.js`: nama berkas data, nama kolom pengenal, nama, kategori dan wilayah, pusat peta, zoom awal, serta warna tiap kategori. Judul dan keterangan diubah di `index.html`.
+Semua ada di bagian `PENGATURAN` pada awal `app.js`: nama berkas data, nama kolom pengenal, nama, kategori dan dua kolom angka, label angka, pusat peta, zoom awal, ukuran lingkaran, serta warna tiap kategori. Judul, keterangan dan judul kolom tabel diubah di `index.html`.
+
+Starter hanya menggambar data titik. Untuk data area, sediakan satu titik di dalam tiap area seperti pada berkas latihan.
 
 ## Sumber dan lisensi
 
-- Data: © OpenStreetMap contributors, melalui Humanitarian OpenStreetMap Team dan HDX. Lisensi ODbL 1.0. Salinan sumber 9 Oktober 2026. Subset titik saja, bukan daftar resmi fasilitas kesehatan.
+- Data banjir: Badan Nasional Penanggulangan Bencana, kompilasi data kejadian dan dampak bencana tahun 2024, lisensi ODbL. Angka adalah rangkuman per kabupaten/kota, bukan lokasi kejadian. Batas wilayah dari geoBoundaries. Titik dihitung dari poligon dan diletakkan di dalam wilayahnya.
+- Data kedua (titik kesehatan Depok): © OpenStreetMap contributors, melalui Humanitarian OpenStreetMap Team dan HDX. Lisensi ODbL 1.0. Salinan sumber 9 Oktober 2026. Bukan daftar resmi fasilitas kesehatan.
 - Peta dasar: © OpenStreetMap contributors. Ikuti kebijakan pemakaian ubin OpenStreetMap, jangan dipakai untuk unduhan massal.
 - Leaflet: lisensi BSD 2-Clause, lihat `vendor/leaflet/LICENSE`.
 - Chart.js: lisensi MIT, lihat `vendor/CHARTJS-LICENSE.md`.
@@ -46,4 +61,4 @@ Semua ada di bagian `PENGATURAN` pada awal `app.js`: nama berkas data, nama kolo
 
 ## Yang sudah diuji
 
-Pada 3 Desember 2026, di Chromium tanpa tampilan: jumlah baris, jumlah titik dan nilai grafik cocok untuk keadaan awal, filter Klinik, hasil kosong dan reset. Klik baris membuka popup titiknya. Tidak ada galat JavaScript, dan tidak ada geser mendatar pada lebar 390 piksel. Peta dasar dan GitHub Pages belum diuji dari lingkungan uji.
+Pada 3 Desember 2026, di Chromium tanpa tampilan: jumlah baris, jumlah lingkaran, ringkasan dan nilai grafik cocok dengan tabel angka pembanding untuk keadaan awal, tiap jenis wilayah, pencarian, hasil kosong dan reset. Klik baris membuka popup wilayahnya. Tidak ada galat JavaScript, dan tidak ada geser mendatar pada lebar 390 piksel.

@@ -4,48 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- BAGIAN 1. Judul halaman. Ubah sesuai proyek kelompokmu. -->
-  <title>Titik Kesehatan Depok | Starter Dashboard Web GIS</title>
+  <title>Banjir Jawa Barat 2024 | Starter Dashboard Web GIS</title>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="kepala">
-    <h1 id="judul-dashboard">Rekaman titik fasilitas kesehatan di Kota Depok</h1>
-    <p id="keterangan-dashboard">44 rekaman titik dari OpenStreetMap, salinan 9 Oktober 2026. Data latihan, bukan daftar resmi fasilitas.</p>
+    <h1 id="judul-dashboard">Kejadian banjir tercatat, Jawa Barat 2024</h1>
+    <p id="keterangan-dashboard">Sumber: BNPB, kompilasi data bencana 2024 (ODbL). Rangkuman per wilayah, bukan lokasi kejadian. Lingkaran diletakkan di tengah wilayah.</p>
   </header>
 
-  <!-- BAGIAN 2. Kontrol. Pengguna memilih kategori atau mencari nama. -->
+  <!-- BAGIAN 2. Kontrol. Pengguna memilih jenis wilayah atau mencari nama. -->
   <section class="kontrol" aria-label="Pencarian dan filter">
-    <label for="pilih-kategori">Kategori</label>
+    <label for="pilih-kategori">Jenis wilayah</label>
     <select id="pilih-kategori"></select>
 
     <label for="cari-nama">Cari nama</label>
-    <input id="cari-nama" type="search" placeholder="misalnya apotek">
+    <input id="cari-nama" type="search" placeholder="misalnya bandung">
 
     <button id="tombol-reset" type="button">Tampilkan semua</button>
     <p id="ringkasan-hasil" class="ringkasan" role="status" aria-live="polite"></p>
   </section>
 
   <main class="isi">
-    <!-- BAGIAN 3. Peta. -->
+    <!-- BAGIAN 3. Peta dan keterangan simbolnya. -->
     <section class="panel panel-peta" aria-label="Peta">
       <div id="peta"></div>
+      <p class="legenda">
+        <span class="simbol simbol-isi"></span> kabupaten
+        <span class="simbol simbol-isi simbol-kota"></span> kota (ukuran lingkaran mengikuti jumlah kejadian)
+        <span class="simbol simbol-nol"></span> nol kejadian tercatat
+        <span class="simbol simbol-kosong"></span> tidak ada data
+      </p>
     </section>
 
-    <!-- BAGIAN 4. Grafik jumlah rekaman per kategori. -->
-    <section class="panel panel-grafik" aria-label="Grafik jumlah rekaman per kategori">
-      <h2>Jumlah rekaman per kategori</h2>
+    <!-- BAGIAN 4. Grafik jumlah kejadian per jenis wilayah. -->
+    <section class="panel panel-grafik" aria-label="Grafik jumlah kejadian banjir per jenis wilayah">
+      <h2>Jumlah kejadian banjir per jenis wilayah</h2>
       <div class="wadah-grafik"><canvas id="grafik"></canvas></div>
     </section>
 
-    <!-- BAGIAN 5. Tabel. Klik satu baris untuk melihat titiknya di peta. -->
-    <section class="panel panel-tabel" aria-label="Tabel rekaman">
-      <h2>Daftar rekaman</h2>
-      <p id="pesan-kosong" class="pesan-kosong" hidden>Tidak ada rekaman yang cocok. Ubah pilihan atau tekan Tampilkan semua.</p>
+    <!-- BAGIAN 5. Tabel. Klik satu baris untuk melihat wilayahnya di peta. -->
+    <section class="panel panel-tabel" aria-label="Tabel wilayah">
+      <h2>Daftar wilayah</h2>
+      <p id="pesan-kosong" class="pesan-kosong" hidden>Tidak ada wilayah yang cocok. Ubah pilihan atau tekan Tampilkan semua.</p>
       <div class="wadah-tabel">
         <table id="tabel">
           <thead>
-            <tr><th>Nama</th><th>Kategori</th><th>Kecamatan</th><th>Kode rekaman</th></tr>
+            <tr><th>Nama</th><th>Jenis wilayah</th><th class="angka">Kejadian banjir</th><th class="angka">Jiwa terdampak</th></tr>
           </thead>
           <tbody></tbody>
         </table>
@@ -54,7 +60,7 @@
   </main>
 
   <footer class="kaki">
-    <p>Data: © OpenStreetMap contributors, melalui Humanitarian OpenStreetMap Team dan HDX, lisensi ODbL. Peta dasar: © OpenStreetMap contributors.</p>
+    <p>Data: Badan Nasional Penanggulangan Bencana, kompilasi data kejadian dan dampak bencana 2024, lisensi ODbL. Batas wilayah: geoBoundaries. Peta dasar: © OpenStreetMap contributors.</p>
     <p>Dibuat dengan Leaflet dan Chart.js. Starter untuk mata kuliah Web GIS, Pendidikan Geografi UNJ.</p>
   </footer>
 
