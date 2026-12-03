@@ -21,9 +21,9 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color: 
 .panel h2 { margin: 0 0 8px; font-size: 1.05rem; }
 .panel-peta { padding: 0; overflow: hidden; }
 #peta { height: 420px; }
-.legenda { margin: 0; padding: 8px 12px; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
-.simbol { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 10px; }
-.simbol:first-child { margin-left: 0; }
+.legenda { margin: 0; padding: 8px 12px; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.butir { white-space: nowrap; }
+.simbol { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; }
 .simbol-isi { background: #d95f02; }
 .simbol-kota { background: #7570b3; }
 .simbol-nol { background: #fff; border: 2px solid #7570b3; }
